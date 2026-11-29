@@ -1,35 +1,68 @@
-/* ===== Estilo do site do vozver ===== */
-/* As cores são as mesmas do app (tiradas do base.css da PWA) */
 
-/* Cores do tema claro */
+/* =========================================
+   VOZVER - ESTILO INSTITUCIONAL
+   ========================================= */
+
+/* 01. VARIÁVEIS E TEMAS */
+
 :root {
-    --fundo: #e3edff;
+    color-scheme: light;
+
+    --fundo: #f4f7fc;
     --cartao: #ffffff;
     --texto: #0e1d3d;
-    --borda: #304470;
-    --escolhido: #c9dbff;
+    --texto-secundario: #53627c;
+    --borda: #dce5f2;
+
+    --azul: #304470;
+    --azul-claro: #e3edff;
+    --destaque: #c9dbff;
+
     --botao: #0e1d3d;
     --botao-texto: #ffffff;
-    --destaque: #304470;
+
+    --sombra: 0 8px 28px rgba(14, 29, 61, 0.07);
+    --sombra-forte: 0 16px 40px rgba(14, 29, 61, 0.12);
+
+    --raio: 18px;
+    --raio-pequeno: 12px;
+
+    --largura: 1150px;
 }
 
-/* Cores do tema escuro (entra sozinho se o celular estiver no modo escuro) */
 @media (prefers-color-scheme: dark) {
     :root {
-        --fundo: #050f22;
-        --cartao: #304470;
-        --texto: #ffffff;
-        --borda: #ffffff;
-        --escolhido: #4f6aa8;
-        --botao: #e3edff;
-        --botao-texto: #050f22;
-        --destaque: #ffffff;
+        color-scheme: dark;
+
+        --fundo: #08152b;
+        --cartao: #102342;
+        --texto: #f4f7ff;
+        --texto-secundario: #c6d2e8;
+        --borda: #395174;
+
+        --azul: #a9c7ff;
+        --azul-claro: #172e50;
+        --destaque: #29436e;
+
+        --botao: #dce8ff;
+        --botao-texto: #0e1d3d;
+
+        --sombra: 0 8px 28px rgba(0, 0, 0, 0.18);
+        --sombra-forte: 0 16px 40px rgba(0, 0, 0, 0.25);
     }
 }
 
-/* Letra maior que o normal (18px) */
+
+/* 02. CONFIGURAÇÕES GERAIS */
+
+* {
+    box-sizing: border-box;
+}
+
 html {
-    font-size: 112.5%;
+    font-size: 18px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
 }
 
 body {
@@ -37,184 +70,692 @@ body {
     background-color: var(--fundo);
     color: var(--texto);
     font-family: Poppins, Arial, sans-serif;
-    line-height: 1.6;
+    line-height: 1.7;
 }
 
 a {
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+p {
+    color: var(--texto-secundario);
+}
+
+::selection {
+    background-color: var(--destaque);
     color: var(--texto);
 }
 
-/* Contorno forte em tudo que recebe o foco do teclado */
-a:focus {
-    outline: 4px solid var(--texto);
-    outline-offset: 4px;
+
+/* 03. ACESSIBILIDADE E FOCO */
+
+a:focus-visible {
+    outline: 4px solid var(--azul);
+    outline-offset: 5px;
+    border-radius: 5px;
 }
 
-/* Link "Pular para o conteúdo": escondido até receber o foco */
 .pular {
     position: absolute;
+    top: 0;
     left: -9999px;
+    z-index: 1000;
+    padding: 1rem;
+    background-color: var(--cartao);
+    color: var(--texto);
 }
 
 .pular:focus {
     left: 1rem;
     top: 1rem;
-    padding: 1rem;
-    background-color: var(--cartao);
 }
 
-/* ===== Barra do topo ===== */
+
+/* 04. CABEÇALHO */
+
 .topo {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    padding: 0.5rem 1.5rem;
+    gap: 1.5rem;
+
+    padding: 0.8rem max(1.5rem, calc((100% - var(--largura)) / 2));
+
     background-color: var(--cartao);
-    border-bottom: 2px solid var(--borda);
+    border-bottom: 1px solid var(--borda);
+    box-shadow: var(--sombra);
 }
 
 .logo {
-    font-size: 2rem;
-    font-weight: bold;
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: -2px;
     text-decoration: none;
+    color: var(--texto);
 }
 
-.topo nav a {
-    display: inline-block;
-    padding: 0.75rem 0.5rem;
-    font-weight: bold;
-    text-decoration: none;
+.logo span {
+    color: var(--azul);
 }
 
-/* ===== Parte de cima (texto + celular) ===== */
-.inicio {
-    max-width: 60rem;
-    margin: 0 auto;
+.topo nav,
+.rodape nav {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 3rem;
-    padding: 3rem 1.5rem;
+    gap: 1.2rem;
+}
+
+.topo nav a,
+.rodape nav a {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.topo nav a:hover,
+.rodape nav a:hover {
+    color: var(--azul);
+}
+
+
+/* 05. BOTÕES */
+
+.botao {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 52px;
+    padding: 0.85rem 1.4rem;
+
+    background-color: var(--botao);
+    color: var(--botao-texto);
+
+    border: 2px solid var(--botao);
+    border-radius: var(--raio-pequeno);
+
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.botao:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra-forte);
+}
+
+.botao-pequeno {
+    min-height: 42px;
+    padding: 0.55rem 1rem;
+    font-size: 0.8rem;
+}
+
+.botao-secundario {
+    background-color: transparent;
+    color: var(--texto);
+    border-color: var(--borda);
+}
+
+.botao-secundario:hover {
+    background-color: var(--azul-claro);
+}
+
+.botao-claro {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #0e1d3d;
+}
+
+
+/* 06. APRESENTAÇÃO INICIAL */
+
+.inicio {
+    max-width: var(--largura);
+    min-height: 590px;
+
+    margin: 0 auto;
+    padding: 5rem 1.5rem;
+
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 4rem;
 }
 
 .inicio-texto {
-    flex: 1 1 20rem;
+    max-width: 650px;
 }
 
-.slogan {
-    font-weight: bold;
+.slogan,
+.etiqueta {
+    display: block;
+
+    margin-bottom: 0.8rem;
+
+    color: var(--azul);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
 }
 
 h1 {
-    font-size: 2.6rem;
+    margin: 0;
+    font-size: clamp(2.3rem, 5vw, 3.6rem);
+    font-weight: 800;
     line-height: 1.2;
+    letter-spacing: -2px;
 }
 
-/* Marca-texto atrás das palavras (mesma cor do "cartão escolhido" do app) */
 mark {
-    background-color: var(--escolhido);
+    background-color: var(--destaque);
     color: var(--texto);
+    padding: 0 0.15em;
+    border-radius: 5px;
 }
 
-/* ===== Botões ===== */
-.botao {
-    display: inline-block;
-    margin: 1rem 0.5rem 0 0;
-    padding: 1rem 1.5rem;
-    background-color: var(--botao);
-    color: var(--botao-texto);
-    border: 3px solid var(--botao);
-    border-radius: 12px;
-    font-weight: bold;
-    text-decoration: none;
+.descricao-inicio {
+    max-width: 550px;
+    margin: 1.5rem 0;
+    font-size: 1.05rem;
 }
 
-.botao-borda {
-    background-color: transparent;
-    color: var(--texto);
+.inicio-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
 }
 
-/* ===== Desenho do celular ===== */
-/* A tela imita a tela de carregamento do app */
+.aviso {
+    margin-top: 1.2rem;
+    font-size: 0.75rem;
+}
+
+
+/* 07. IMAGEM DO APLICATIVO */
+
 .celular {
-    width: 13rem;
-    height: 24rem;
+    width: min(100%, 320px);
+    height: 490px;
+
     margin: 0 auto;
-    background: linear-gradient(37deg, #304470 0%, #0e1d3d 69%);
-    border: 10px solid #222;
-    border-radius: 2rem;
-    text-align: center;
+    padding: 10px;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
+    background: linear-gradient(145deg, #304470, #0e1d3d);
+    border: 8px solid #222b3b;
+    border-radius: 2.5rem;
+
+    box-shadow: var(--sombra-forte);
+    overflow: hidden;
 }
 
-/* A imagem preenche a tela do celular, com os cantos arredondados */
 .celular img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 1.4rem;
+    border-radius: 1.8rem;
 }
 
-/* ===== Seções em faixas (cada uma ocupa a largura toda da tela) ===== */
 
-/* Faixa que abre cada caminho ("Pra quem quer conhecer" e "Pra quem já tem o produto") */
-.faixa-titulo {
-    margin: 0;
-    padding: 3rem 1.5rem;
-    background-color: var(--botao);
-    color: var(--botao-texto);
-    font-size: 2.2rem;
-    text-align: center;
-}
+/* 08. SEÇÕES */
 
-.faixa {
+.secao {
     padding: 4rem 1.5rem;
 }
 
-/* Uma faixa sim, outra não, fica com fundo diferente */
-.faixa-clara {
-    background-color: var(--cartao);
+.secao-cabecalho {
+    max-width: 750px;
+    margin: 0 auto 3rem;
+    text-align: center;
 }
 
-/* O texto de cada faixa fica numa coluna no meio da tela (fica mais fácil de ler) */
-.faixa > * {
-    max-width: 50rem;
-    margin-left: auto;
-    margin-right: auto;
+.secao-cabecalho h2 {
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    line-height: 1.25;
+    letter-spacing: -1px;
 }
 
-/* Título grande de cada faixa */
-.faixa h3 {
-    margin-top: 0;
-    font-size: 2.4rem;
-    line-height: 1.2;
+.secao-cabecalho p {
+    max-width: 600px;
+    margin: 1rem auto 0;
 }
 
-/* O "01 / QUEM SOMOS" pequeno em cima do título */
-.etiqueta {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-size: 1rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--destaque);
+.faixa {
+    max-width: var(--largura);
+    margin: 0 auto;
+    padding: 3.5rem 0;
+    border-bottom: 1px solid var(--borda);
+}
+
+.faixa:last-child {
+    border-bottom: none;
+}
+
+.texto-secao {
+    max-width: 750px;
+    margin-bottom: 2rem;
+}
+
+.faixa h3,
+.texto-secao h3 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    line-height: 1.3;
+    letter-spacing: -1px;
 }
 
 .faixa p,
 .faixa li {
-    font-size: 1.15rem;
+    font-size: 0.95rem;
 }
 
-.faixa li {
-    margin-bottom: 0.75rem;
+.observacao {
+    margin-top: 2rem;
+    font-size: 0.85rem;
 }
 
-/* ===== Rodapé ===== */
-.rodape {
+
+/* 09. CARTÕES DE FUNCIONALIDADES */
+
+.grade-funcionalidades {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+}
+
+.cartao-funcionalidade {
+    padding: 1.7rem;
+
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+
+    box-shadow: var(--sombra);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.cartao-funcionalidade:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--sombra-forte);
+}
+
+.icone {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 1rem;
+
+    background-color: var(--azul-claro);
+    border-radius: 14px;
+
+    font-size: 1.5rem;
+}
+
+.cartao-funcionalidade h4,
+.passo h4 {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+}
+
+.cartao-funcionalidade p,
+.passo p {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+
+/* 10. ETAPAS DE FUNCIONAMENTO */
+
+.grade-passos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.passo {
+    padding: 1.8rem;
+
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+
+    box-shadow: var(--sombra);
+}
+
+.numero-passo {
+    display: block;
+    margin-bottom: 1rem;
+
+    color: var(--azul);
+    font-size: 2.2rem;
+    font-weight: 800;
+}
+
+
+/* 11. ÁREA DO USUÁRIO */
+
+.secao-usuarios {
+    background-color: var(--cartao);
+}
+
+.secao-usuarios .faixa {
+    border-bottom: 1px solid var(--borda);
+}
+
+
+/* 12. CHAMADA FINAL */
+
+.chamada-final {
+    padding: 5rem 1.5rem;
     text-align: center;
-    padding: 2rem 1rem;
-    border-top: 2px solid var(--borda);
+
+    background: linear-gradient(135deg, #304470, #0e1d3d);
+    color: #ffffff;
+}
+
+.chamada-final h2 {
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    line-height: 1.3;
+}
+
+.chamada-final p {
+    max-width: 600px;
+    margin: 1rem auto 2rem;
+    color: #e3edff;
+}
+
+
+/* 13. RODAPÉ */
+
+.rodape {
+    padding: 3rem 1.5rem;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+
+    background-color: #08152b;
+    color: #ffffff;
+    text-align: center;
+}
+
+.logo-rodape {
+    color: #ffffff;
+}
+
+.rodape nav {
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.rodape nav a,
+.rodape > a:not(.logo) {
+    color: #d5e1f5;
+    font-size: 0.8rem;
+}
+
+.rodape p {
+    margin: 0;
+    color: #d5e1f5;
+}
+
+.copyright {
+    margin-top: 1rem !important;
+    font-size: 0.75rem;
+}
+
+
+/* 14. RESPONSIVIDADE - TABLETS */
+
+@media (max-width: 900px) {
+
+    .topo {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .inicio {
+        grid-template-columns: 1fr 0.8fr;
+        gap: 2rem;
+    }
+
+    .grade-funcionalidades {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* 15. RESPONSIVIDADE - CELULARES */
+
+@media (max-width: 650px) {
+
+    html {
+        font-size: 17px;
+    }
+
+    .topo {
+        position: relative;
+        padding: 1rem;
+        gap: 0.8rem;
+    }
+
+    .topo nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.4rem 1rem;
+    }
+
+    .topo nav a {
+        padding: 0.4rem;
+    }
+
+    .inicio {
+        grid-template-columns: 1fr;
+        padding: 3.5rem 1.3rem;
+        gap: 2.5rem;
+    }
+
+    h1 {
+        font-size: 2.3rem;
+    }
+
+    .inicio-botoes {
+        flex-direction: column;
+    }
+
+    .inicio-botoes .botao {
+        width: 100%;
+    }
+
+    .celular {
+        height: 410px;
+        width: min(100%, 270px);
+    }
+
+    .secao {
+        padding: 3rem 1.2rem;
+    }
+
+    .faixa {
+        padding: 2.5rem 0;
+    }
+
+    .grade-funcionalidades,
+    .grade-passos {
+        grid-template-columns: 1fr;
+    }
+
+    .chamada-final {
+        padding: 3.5rem 1.2rem;
+    }
+
+}
+
+
+/* 16. MOVIMENTAÇÃO REDUZIDA */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+/* =========================================
+   EQUIPE VOZVER
+   ========================================= */
+
+.grade-equipe {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2rem;
+}
+
+.cartao-equipe {
+    padding: 1.8rem 1rem;
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.cartao-equipe:hover {
+    transform: translateY(-5px);
+}
+
+.avatar-equipe {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 1rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--azul);
+    color: #ffffff;
+
+    border-radius: 50%;
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+.cartao-equipe h4 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.cartao-equipe p {
+    margin: 0.3rem 0 0;
+    font-size: 0.8rem;
+}
+
+
+/* =========================================
+   PERGUNTAS FREQUENTES
+   ========================================= */
+
+.lista-perguntas {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.pergunta {
+    margin-bottom: 1rem;
+    padding: 1.2rem 1.5rem;
+
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-pequeno);
+
+    box-shadow: var(--sombra);
+}
+
+.pergunta summary {
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--texto);
+}
+
+.pergunta summary::marker {
+    color: var(--azul);
+}
+
+.pergunta summary:focus-visible {
+    outline: 3px solid var(--azul);
+    outline-offset: 5px;
+}
+
+.pergunta p {
+    margin-bottom: 0;
+    font-size: 0.9rem;
+}
+
+
+/* =========================================
+   RESPONSIVIDADE
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    .grade-equipe {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .grade-equipe {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+    }
+
+    .cartao-equipe {
+        padding: 1.3rem 0.7rem;
+    }
+
+    .pergunta {
+        padding: 1rem;
+    }
+
 }

@@ -1,0 +1,159 @@
+/* =========================================
+   COMPONENTES: peças reutilizadas em várias páginas (botões, cartões, ícones, passos)
+   ========================================= */
+
+.botao {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 52px;
+    padding: 0.85rem 1.4rem;
+
+    background-color: var(--botao);
+    color: var(--botao-texto);
+
+    border: 2px solid var(--botao);
+    border-radius: var(--raio-pequeno);
+
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+
+    transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.botao:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra-forte);
+}
+
+.botao-pequeno {
+    min-height: 42px;
+    padding: 0.55rem 1rem;
+    font-size: 0.8rem;
+}
+
+.botao-secundario {
+    background-color: transparent;
+    color: var(--texto);
+    border-color: var(--borda);
+}
+
+.botao-secundario:hover {
+    background-color: var(--azul-claro);
+}
+
+.botao-claro {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: var(--marca-escuro);
+}
+
+.grade-funcionalidades {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+}
+
+.cartao-funcionalidade {
+    padding: 1.7rem;
+
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+
+    box-shadow: var(--sombra);
+
+    transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.cartao-funcionalidade:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--sombra-forte);
+}
+
+.icone {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 1rem;
+
+    background-color: var(--azul-claro);
+    border-radius: 14px;
+
+    color: var(--azul); /* o SVG usa currentColor: herda esta cor */
+}
+
+.icone svg {
+    width: 26px;
+    height: 26px;
+}
+
+.cartao-funcionalidade h4,
+.passo h4 {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+}
+
+.cartao-funcionalidade p,
+.passo p {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+.grade-passos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.passo {
+    padding: 1.8rem;
+
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+
+    box-shadow: var(--sombra);
+}
+
+.numero-passo {
+    display: block;
+    margin-bottom: 1rem;
+
+    color: var(--azul);
+    font-size: 2.2rem;
+    font-weight: 800;
+}
+
+
+/* Tablets */
+@media (max-width: 900px) {
+
+    .grade-funcionalidades {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* Celulares */
+@media (max-width: 650px) {
+
+    .grade-funcionalidades,
+    .grade-passos {
+        grid-template-columns: 1fr;
+    }
+
+}

@@ -1,0 +1,99 @@
+/* =========================================
+   INÍCIO: apresentação e imagem do celular (só na página inicial)
+   ========================================= */
+
+.inicio {
+    max-width: var(--largura);
+    min-height: 590px;
+
+    margin: 0 auto;
+    padding: 5rem 1.5rem;
+
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 4rem;
+}
+
+.inicio-texto {
+    max-width: 650px;
+}
+
+.descricao-inicio {
+    max-width: 550px;
+    margin: 1.5rem 0;
+    font-size: 1.05rem;
+}
+
+.inicio-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.aviso {
+    margin-top: 1.2rem;
+    font-size: 0.75rem;
+}
+
+.celular {
+    width: min(100%, 320px);
+    height: 490px;
+
+    margin: 0 auto;
+    padding: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: var(--gradiente-marca);
+    border: 8px solid #0b1230;
+    border-radius: 2.5rem;
+
+    box-shadow: var(--sombra-forte);
+    overflow: hidden;
+}
+
+.celular img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 1.8rem;
+}
+
+
+/* Tablets */
+@media (max-width: 900px) {
+
+    .inicio {
+        grid-template-columns: 1fr 0.8fr;
+        gap: 2rem;
+    }
+
+}
+
+
+/* Celulares */
+@media (max-width: 650px) {
+
+    .inicio {
+        grid-template-columns: 1fr;
+        padding: 3.5rem 1.3rem;
+        gap: 2.5rem;
+    }
+
+    .inicio-botoes {
+        flex-direction: column;
+    }
+
+    .inicio-botoes .botao {
+        width: 100%;
+    }
+
+    .celular {
+        height: 410px;
+        width: min(100%, 270px);
+    }
+
+}

@@ -1,0 +1,78 @@
+/* =========================================
+   EQUIPE: cartões e fotos da equipe
+   ========================================= */
+
+.grade-equipe {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2rem;
+}
+
+.cartao-equipe {
+    padding: 1.8rem 1rem;
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.cartao-equipe:hover {
+    transform: translateY(-5px);
+}
+
+.avatar-equipe {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--gradiente-marca);
+    color: #ffffff;
+
+    border: 3px solid var(--azul-claro);
+    border-radius: 50%;
+    font-size: 1.6rem;
+    font-weight: 800;
+
+    object-fit: cover; /* corta a foto sem deformar */
+}
+
+.cartao-equipe h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.cartao-equipe p {
+    margin: 0.3rem 0 0;
+    font-size: 0.8rem;
+}
+
+
+/* Tablets */
+@media (max-width: 900px) {
+
+    .grade-equipe {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+
+/* Celulares */
+@media (max-width: 650px) {
+
+    .grade-equipe {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+    }
+
+    .cartao-equipe {
+        padding: 1.3rem 0.7rem;
+    }
+
+}

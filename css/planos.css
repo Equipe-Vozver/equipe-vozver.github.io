@@ -1,0 +1,132 @@
+/* =========================================
+   PLANOS: preços para supermercados (só na página inicial)
+   ========================================= */
+
+/* Faixa de destaque: gratuito para o cliente */
+.aviso-gratuito {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    margin-bottom: 2rem;
+    padding: 1.2rem 1.5rem;
+
+    background-color: var(--azul-claro);
+    border-radius: var(--raio);
+}
+
+.aviso-gratuito .icone {
+    flex-shrink: 0; /* o ícone não encolhe quando o texto é grande */
+    margin-bottom: 0;
+    background-color: var(--cartao);
+}
+
+.aviso-gratuito p {
+    margin: 0;
+    color: var(--texto);
+}
+
+/* Grade com os 3 planos */
+.grade-planos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+}
+
+.cartao-plano {
+    display: flex;
+    flex-direction: column; /* conteúdo empilhado, botão sempre no fim */
+
+    padding: 1.8rem;
+
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.cartao-plano h4 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.faixa .plano-publico {
+    margin: 0.2rem 0 1.2rem;
+    font-size: 0.85rem;
+}
+
+.faixa .plano-preco {
+    margin: 0;
+    color: var(--texto);
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.plano-preco span {
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.faixa .plano-preco-texto {
+    font-size: 1.6rem;
+}
+
+.faixa .plano-detalhe {
+    margin: 0.4rem 0 1.2rem;
+    color: var(--azul);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.faixa .plano-descricao {
+    margin: 0 0 1.5rem;
+    font-size: 0.85rem;
+}
+
+.cartao-plano .botao {
+    margin-top: auto; /* empurra o botão para o fim: os 3 ficam alinhados */
+}
+
+/* Benefícios para o supermercado */
+.titulo-beneficios {
+    margin: 2.5rem 0 1rem;
+    font-size: 1.05rem;
+}
+
+.lista-beneficios {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lista-beneficios li {
+    padding-left: 1rem;
+    border-left: 3px solid var(--azul);
+}
+
+.lista-beneficios strong {
+    display: block;
+    font-size: 0.95rem;
+}
+
+.lista-beneficios span {
+    color: var(--texto-secundario);
+    font-size: 0.85rem;
+}
+
+
+/* Tablets */
+@media (max-width: 900px) {
+
+    .grade-planos,
+    .lista-beneficios {
+        grid-template-columns: 1fr;
+    }
+
+}

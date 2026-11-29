@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Planos | vozver</title>
+
+    <meta name="description"
+        content="Planos do vozver para supermercados: o aplicativo é gratuito para o cliente e quem contrata é o mercado.">
+
+    <meta name="theme-color" content="#000930">
+
+    <!-- CSS: a ORDEM importa. base.css primeiro (tem as variáveis de cor),
+         depois as peças comuns e por último o CSS específico desta página -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/cabecalho.css">
+    <link rel="stylesheet" href="css/secoes.css">
+    <link rel="stylesheet" href="css/rodape.css">
+    <link rel="stylesheet" href="css/planos.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <!-- CABEÇALHO (igual em todas as páginas: se mudar aqui, mude nas outras também!) -->
+    <header class="topo">
+
+        <!-- alt="" porque o nome "vozver" já está escrito logo abaixo -->
+        <a class="logo logo-imagem" href="index.html" aria-label="vozver - Página inicial">
+            <img src="IMG/logo-vozver.png" alt="">
+            <span class="logo-nome">vozver</span>
+        </a>
+
+        <!-- aria-current="page" avisa ao leitor de tela em qual página a pessoa está -->
+        <nav aria-label="Menu principal">
+            <a href="index.html">Início</a>
+            <a href="como-funciona.html">Como funciona</a>
+            <a href="planos.html" aria-current="page">Planos</a>
+            <a href="equipe.html">Equipe</a>
+            <a href="contato.html">Contato</a>
+        </nav>
+
+        <a class="botao botao-pequeno botao-claro" href="https://vozver.onrender.com">
+            Abrir aplicativo
+        </a>
+
+    </header>
+
+    <main id="conteudo">
+
+        <!-- PLANOS -->
+        <section class="secao">
+
+            <div class="secao-cabecalho">
+                <span class="etiqueta">PLANOS</span>
+                <!-- Cada página tem um único h1: é o título principal dela -->
+                <h1>Gratuito para quem compra. Um investimento para quem vende.</h1>
+                <p>
+                    O vozver funciona no modelo <strong>B2B2C</strong>: o supermercado
+                    contrata o serviço e o cliente usa o aplicativo sem pagar nada.
+                </p>
+            </div>
+
+            <!-- PLANOS -->
+            <section class="faixa" id="planos">
+
+                <!-- Destaque: o cliente nunca paga -->
+                <div class="aviso-gratuito">
+                    <span class="icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                    </span>
+                    <p>
+                        <strong>Para o cliente, é 100% gratuito.</strong>
+                        Sem cadastro, sem anúncios e sem mensalidade.
+                    </p>
+                </div>
+
+                <!-- Planos para supermercados -->
+                <div class="grade-planos">
+
+                    <article class="cartao-plano">
+                        <h4>Integrado</h4>
+                        <p class="plano-publico">Para mercados com etiqueta eletrônica</p>
+
+                        <p class="plano-preco">
+                            R$ 390 <span>/mês</span>
+                        </p>
+                        <p class="plano-detalhe">Menos de R$ 13 por dia.</p>
+
+                        <p class="plano-descricao">
+                            O vozver se integra às etiquetas eletrônicas da loja,
+                            aproveitando a estrutura que o mercado já possui.
+                        </p>
+
+                        <a class="botao botao-secundario" href="mailto:vozvercontato@gmail.com?subject=Plano%20Integrado">
+                            Quero o Integrado
+                        </a>
+                    </article>
+
+                    <article class="cartao-plano">
+                        <h4>Adaptado</h4>
+                        <p class="plano-publico">Para mercados sem etiqueta eletrônica</p>
+
+                        <p class="plano-preco">
+                            R$ 890 <span>/mês</span>
+                        </p>
+                        <p class="plano-detalhe">Solução completa para a sua loja.</p>
+
+                        <p class="plano-descricao">
+                            Adaptamos o vozver à realidade da loja, sem exigir
+                            a troca das etiquetas atuais.
+                        </p>
+
+                        <a class="botao botao-secundario" href="mailto:vozvercontato@gmail.com?subject=Plano%20Adaptado">
+                            Quero o Adaptado
+                        </a>
+                    </article>
+
+                    <article class="cartao-plano">
+                        <h4>Corporativo</h4>
+                        <p class="plano-publico">Para grandes redes de supermercados</p>
+
+                        <p class="plano-preco plano-preco-texto">Sob consulta</p>
+                        <p class="plano-detalhe">Proposta personalizada.</p>
+
+                        <p class="plano-descricao">
+                            Condições sob medida para redes com várias lojas,
+                            de acordo com o tamanho da operação.
+                        </p>
+
+                        <a class="botao botao-secundario" href="mailto:vozvercontato@gmail.com?subject=Plano%20Corporativo">
+                            Fale com a gente
+                        </a>
+                    </article>
+
+                </div>
+
+                <!-- Por que o mercado deve contratar -->
+                <h4 class="titulo-beneficios">O que o supermercado ganha</h4>
+
+                <ul class="lista-beneficios">
+                    <li>
+                        <strong>Clientes fiéis</strong>
+                        <span>Pessoas com baixa visão passam a comprar com autonomia e voltam à loja.</span>
+                    </li>
+                    <li>
+                        <strong>Metas ESG</strong>
+                        <span>Uma ação concreta de inclusão social para os indicadores da empresa.</span>
+                    </li>
+                    <li>
+                        <strong>Lei Brasileira de Inclusão</strong>
+                        <span>Apoio à adequação à Lei nº 13.146/2015, que garante acessibilidade a pessoas com deficiência.</span>
+                    </li>
+                </ul>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ (igual em todas as páginas) -->
+    <footer class="rodape">
+
+        <a class="logo logo-rodape" href="index.html">vozver</a>
+
+        <p>Ouça, Encontre, Escolha.</p>
+
+        <nav aria-label="Links do rodapé">
+            <a href="index.html">Início</a>
+            <a href="como-funciona.html">Como funciona</a>
+            <a href="planos.html">Planos</a>
+            <a href="equipe.html">Equipe</a>
+            <a href="contato.html">Contato</a>
+        </nav>
+
+        <a href="https://vozver.onrender.com">
+            Política de Privacidade do aplicativo
+        </a>
+
+        <p class="copyright">
+            © 2026 vozver. Todos os direitos reservados.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

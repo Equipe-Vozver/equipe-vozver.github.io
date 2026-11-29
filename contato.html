@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Contato | vozver</title>
+
+    <meta name="description"
+        content="Tire suas dúvidas sobre o vozver ou fale diretamente com a equipe.">
+
+    <meta name="theme-color" content="#000930">
+
+    <!-- CSS: a ORDEM importa. base.css primeiro (tem as variáveis de cor),
+         depois as peças comuns e por último o CSS específico desta página -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/cabecalho.css">
+    <link rel="stylesheet" href="css/secoes.css">
+    <link rel="stylesheet" href="css/rodape.css">
+    <link rel="stylesheet" href="css/perguntas.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <!-- CABEÇALHO (igual em todas as páginas: se mudar aqui, mude nas outras também!) -->
+    <header class="topo">
+
+        <!-- alt="" porque o nome "vozver" já está escrito logo abaixo -->
+        <a class="logo logo-imagem" href="index.html" aria-label="vozver - Página inicial">
+            <img src="IMG/logo-vozver.png" alt="">
+            <span class="logo-nome">vozver</span>
+        </a>
+
+        <!-- aria-current="page" avisa ao leitor de tela em qual página a pessoa está -->
+        <nav aria-label="Menu principal">
+            <a href="index.html">Início</a>
+            <a href="como-funciona.html">Como funciona</a>
+            <a href="planos.html">Planos</a>
+            <a href="equipe.html">Equipe</a>
+            <a href="contato.html" aria-current="page">Contato</a>
+        </nav>
+
+        <a class="botao botao-pequeno botao-claro" href="https://vozver.onrender.com">
+            Abrir aplicativo
+        </a>
+
+    </header>
+
+    <main id="conteudo">
+
+        <!-- CONTATO -->
+        <section class="secao">
+
+            <div class="secao-cabecalho">
+                <span class="etiqueta">CONTATO</span>
+                <!-- Cada página tem um único h1: é o título principal dela -->
+                <h1>Estamos aqui para ajudar.</h1>
+                <p>
+                    Confira as dúvidas mais comuns ou fale diretamente com a nossa equipe.
+                </p>
+            </div>
+
+            <!-- PERGUNTAS FREQUENTES -->
+            <section class="faixa" id="perguntas">
+
+                <div class="texto-secao">
+                    <span class="etiqueta">01 / DÚVIDAS FREQUENTES</span>
+
+                    <h3>Tem alguma dúvida sobre o vozver?</h3>
+
+                    <p>
+                        Confira algumas respostas sobre o funcionamento
+                        e os recursos do aplicativo.
+                    </p>
+                </div>
+
+                <div class="lista-perguntas">
+
+                    <details class="pergunta">
+                        <summary>O que é o vozver?</summary>
+                        <p>
+                            É um aplicativo desenvolvido para auxiliar pessoas
+                            com baixa visão durante as compras no supermercado,
+                            oferecendo informações sobre produtos por meio da voz.
+                            Por enquanto, o guia de corredores funciona com um
+                            mercado fictício, criado para demonstrar o aplicativo.
+                        </p>
+                    </details>
+
+                    <details class="pergunta">
+                        <summary>Preciso criar uma conta?</summary>
+                        <p>
+                            Não. O vozver foi desenvolvido para permitir o acesso
+                            sem cadastro, senha ou e-mail.
+                        </p>
+                    </details>
+
+                    <details class="pergunta">
+                        <summary>Como encontro um produto?</summary>
+                        <p>
+                            Utilize a busca por voz, informe o nome do produto
+                            desejado e consulte o guia de corredores para saber
+                            em qual corredor ele está.
+                        </p>
+                    </details>
+
+                    <details class="pergunta">
+                        <summary>Como identifico os produtos?</summary>
+                        <p>
+                            Utilize a câmera do celular para realizar a leitura
+                            do código de barras e consultar as informações disponíveis.
+                        </p>
+                    </details>
+
+                    <details class="pergunta">
+                        <summary>Posso comparar preços e marcas?</summary>
+                        <p>
+                            Sim. O vozver oferece recursos para consultar
+                            e comparar preços e marcas de produtos.
+                        </p>
+                    </details>
+
+                    <details class="pergunta">
+                        <summary>Posso aumentar o tamanho das letras?</summary>
+                        <p>
+                            Sim. O aplicativo oferece opções de personalização
+                            visual para melhorar a experiência de pessoas com baixa visão.
+                        </p>
+                    </details>
+
+                    <details class="pergunta">
+                        <summary>O aplicativo possui orientação por voz?</summary>
+                        <p>
+                            Sim. O vozver utiliza recursos de áudio para apresentar
+                            orientações e informações durante a navegação.
+                        </p>
+                    </details>
+
+                    <details class="pergunta">
+                        <summary>Como entro em contato com a equipe?</summary>
+                        <p>
+                            Envie uma mensagem para
+                            <a href="mailto:vozvercontato@gmail.com">
+                                vozvercontato@gmail.com
+                            </a>.
+                        </p>
+                    </details>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- FALE COM A EQUIPE -->
+        <section class="chamada-final">
+
+            <h2>Não encontrou o que procurava?</h2>
+
+            <p>
+                Envie uma mensagem para a equipe vozver.
+                Respondemos dúvidas, sugestões e propostas de parceria.
+            </p>
+
+            <a class="botao botao-claro" href="mailto:vozvercontato@gmail.com">
+                vozvercontato@gmail.com
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ (igual em todas as páginas) -->
+    <footer class="rodape">
+
+        <a class="logo logo-rodape" href="index.html">vozver</a>
+
+        <p>Ouça, Encontre, Escolha.</p>
+
+        <nav aria-label="Links do rodapé">
+            <a href="index.html">Início</a>
+            <a href="como-funciona.html">Como funciona</a>
+            <a href="planos.html">Planos</a>
+            <a href="equipe.html">Equipe</a>
+            <a href="contato.html">Contato</a>
+        </nav>
+
+        <a href="https://vozver.onrender.com">
+            Política de Privacidade do aplicativo
+        </a>
+
+        <p class="copyright">
+            © 2026 vozver. Todos os direitos reservados.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

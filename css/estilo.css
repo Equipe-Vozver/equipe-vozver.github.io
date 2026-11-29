@@ -1,4 +1,3 @@
-
 /* =========================================
    VOZVER - ESTILO INSTITUCIONAL
    ========================================= */
@@ -8,21 +7,27 @@
 :root {
     color-scheme: light;
 
-    --fundo: #f4f7fc;
+    /* Cores da marca (tiradas da tela inicial do app) */
+    --marca-escuro: #000930;   /* topo da tela inicial */
+    --marca-medio: #051549;    /* meio */
+    --marca-claro: #193483;    /* base */
+    --gradiente-marca: linear-gradient(180deg, var(--marca-escuro) 0%, var(--marca-medio) 50%, var(--marca-claro) 100%);
+
+    --fundo: #f3f6fd;
     --cartao: #ffffff;
-    --texto: #0e1d3d;
-    --texto-secundario: #53627c;
-    --borda: #dce5f2;
+    --texto: #000930;
+    --texto-secundario: #4a5677;
+    --borda: #d9e1f4;
 
-    --azul: #304470;
-    --azul-claro: #e3edff;
-    --destaque: #c9dbff;
+    --azul: #193483;
+    --azul-claro: #e4eaff;
+    --destaque: #c8d4ff;
 
-    --botao: #0e1d3d;
+    --botao: #051549;
     --botao-texto: #ffffff;
 
-    --sombra: 0 8px 28px rgba(14, 29, 61, 0.07);
-    --sombra-forte: 0 16px 40px rgba(14, 29, 61, 0.12);
+    --sombra: 0 8px 28px rgba(0, 9, 48, 0.08);
+    --sombra-forte: 0 16px 40px rgba(0, 9, 48, 0.16);
 
     --raio: 18px;
     --raio-pequeno: 12px;
@@ -34,21 +39,21 @@
     :root {
         color-scheme: dark;
 
-        --fundo: #08152b;
-        --cartao: #102342;
+        --fundo: #000930;
+        --cartao: #051549;
         --texto: #f4f7ff;
-        --texto-secundario: #c6d2e8;
-        --borda: #395174;
+        --texto-secundario: #c3cdea;
+        --borda: #1f3477;
 
-        --azul: #a9c7ff;
-        --azul-claro: #172e50;
-        --destaque: #29436e;
+        --azul: #a9c1ff;
+        --azul-claro: #0c1f5c;
+        --destaque: #193483;
 
-        --botao: #dce8ff;
-        --botao-texto: #0e1d3d;
+        --botao: #ffffff;
+        --botao-texto: #000930;
 
-        --sombra: 0 8px 28px rgba(0, 0, 0, 0.18);
-        --sombra-forte: 0 16px 40px rgba(0, 0, 0, 0.25);
+        --sombra: 0 8px 28px rgba(0, 0, 0, 0.3);
+        --sombra-forte: 0 16px 40px rgba(0, 0, 0, 0.4);
     }
 }
 
@@ -100,6 +105,13 @@ a:focus-visible {
     border-radius: 5px;
 }
 
+/* No cabeçalho e no rodapé o fundo é escuro: o contorno de foco precisa ser branco */
+.topo a:focus-visible,
+.rodape a:focus-visible,
+.chamada-final a:focus-visible {
+    outline-color: #ffffff;
+}
+
 .pular {
     position: absolute;
     top: 0;
@@ -130,9 +142,9 @@ a:focus-visible {
 
     padding: 0.8rem max(1.5rem, calc((100% - var(--largura)) / 2));
 
-    background-color: var(--cartao);
-    border-bottom: 1px solid var(--borda);
-    box-shadow: var(--sombra);
+    background: linear-gradient(90deg, var(--marca-escuro), var(--marca-claro));
+    color: #ffffff;
+    box-shadow: var(--sombra-forte);
 }
 
 .logo {
@@ -140,11 +152,33 @@ a:focus-visible {
     font-weight: 800;
     letter-spacing: -2px;
     text-decoration: none;
-    color: var(--texto);
+    color: #ffffff;
 }
 
 .logo span {
-    color: var(--azul);
+    color: #ffffff;
+}
+
+/* Logo em imagem (olho do vozver) no cabeçalho */
+.logo-imagem {
+    display: inline-flex;
+    flex-direction: column; /* olho em cima, nome embaixo */
+    align-items: center;
+    gap: 0.15rem;
+}
+
+.logo-imagem img {
+    height: 28px; /* define só a altura: a largura acompanha e a logo não deforma */
+    width: auto;
+}
+
+.logo-nome {
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: lowercase; /* garante minúsculas mesmo se alguém digitar com maiúscula */
 }
 
 .topo nav,
@@ -162,9 +196,15 @@ a:focus-visible {
     transition: color 0.2s ease;
 }
 
+.topo nav a {
+    color: #dfe6ff;
+}
+
 .topo nav a:hover,
 .rodape nav a:hover {
-    color: var(--azul);
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 6px;
 }
 
 
@@ -219,7 +259,7 @@ a:focus-visible {
 .botao-claro {
     background-color: #ffffff;
     border-color: #ffffff;
-    color: #0e1d3d;
+    color: var(--marca-escuro);
 }
 
 
@@ -300,8 +340,8 @@ mark {
     justify-content: center;
     align-items: center;
 
-    background: linear-gradient(145deg, #304470, #0e1d3d);
-    border: 8px solid #222b3b;
+    background: var(--gradiente-marca);
+    border: 8px solid #0b1230;
     border-radius: 2.5rem;
 
     box-shadow: var(--sombra-forte);
@@ -476,7 +516,7 @@ mark {
     padding: 5rem 1.5rem;
     text-align: center;
 
-    background: linear-gradient(135deg, #304470, #0e1d3d);
+    background: var(--gradiente-marca);
     color: #ffffff;
 }
 
@@ -489,7 +529,7 @@ mark {
 .chamada-final p {
     max-width: 600px;
     margin: 1rem auto 2rem;
-    color: #e3edff;
+    color: #e4eaff;
 }
 
 
@@ -503,13 +543,9 @@ mark {
     align-items: center;
     gap: 1rem;
 
-    background-color: #08152b;
+    background-color: var(--marca-escuro);
     color: #ffffff;
     text-align: center;
-}
-
-.logo-rodape {
-    color: #ffffff;
 }
 
 .rodape nav {
@@ -519,13 +555,13 @@ mark {
 
 .rodape nav a,
 .rodape > a:not(.logo) {
-    color: #d5e1f5;
+    color: #d5def8;
     font-size: 0.8rem;
 }
 
 .rodape p {
     margin: 0;
-    color: #d5e1f5;
+    color: #d5def8;
 }
 
 .copyright {
@@ -662,23 +698,26 @@ mark {
 }
 
 .avatar-equipe {
-    width: 65px;
-    height: 65px;
+    width: 80px;
+    height: 80px;
     margin: 0 auto 1rem;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    background-color: var(--azul);
+    background: var(--gradiente-marca);
     color: #ffffff;
 
+    border: 3px solid var(--azul-claro);
     border-radius: 50%;
     font-size: 1.6rem;
     font-weight: 800;
+
+    object-fit: cover; /* corta a foto sem deformar */
 }
 
-.cartao-equipe h4 {
+.cartao-equipe h3 {
     margin: 0;
     font-size: 1rem;
 }

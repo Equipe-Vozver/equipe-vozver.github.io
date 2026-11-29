@@ -1,0 +1,50 @@
+/* =========================================
+   PERGUNTAS FREQUENTES
+   ========================================= */
+
+.lista-perguntas {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.pergunta {
+    margin-bottom: 1rem;
+    padding: 1.2rem 1.5rem;
+
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-pequeno);
+
+    box-shadow: var(--sombra);
+}
+
+.pergunta summary {
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--texto);
+}
+
+.pergunta summary::marker {
+    color: var(--azul);
+}
+
+.pergunta summary:focus-visible {
+    outline: 3px solid var(--azul);
+    outline-offset: 5px;
+}
+
+.pergunta p {
+    margin-bottom: 0;
+    font-size: 0.9rem;
+}
+
+
+/* Celulares */
+@media (max-width: 650px) {
+
+    .pergunta {
+        padding: 1rem;
+    }
+
+}

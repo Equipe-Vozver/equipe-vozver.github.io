@@ -1,0 +1,122 @@
+/* =========================================
+   CABEÇALHO: barra do topo, logo e menu
+   ========================================= */
+
+.topo {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+
+    padding: 0.8rem max(1.5rem, calc((100% - var(--largura)) / 2));
+
+    background: linear-gradient(90deg, var(--marca-escuro), var(--marca-claro));
+    color: #ffffff;
+    box-shadow: var(--sombra-forte);
+}
+
+.logo {
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: -2px;
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.logo span {
+    color: #ffffff;
+}
+
+.logo-imagem {
+    display: inline-flex;
+    flex-direction: column; /* olho em cima, nome embaixo */
+    align-items: center;
+    gap: 0.15rem;
+}
+
+.logo-imagem img {
+    height: 28px; /* define só a altura: a largura acompanha e a logo não deforma */
+    width: auto;
+}
+
+.logo-nome {
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: lowercase; /* garante minúsculas mesmo se alguém digitar com maiúscula */
+}
+
+.topo nav,
+.rodape nav {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.topo nav a,
+.rodape nav a {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.topo nav a {
+    color: #dfe6ff;
+}
+
+.topo nav a:hover,
+.rodape nav a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+
+/* Tablets */
+@media (max-width: 900px) {
+
+    .topo {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+}
+
+
+/* Celulares */
+@media (max-width: 650px) {
+
+    .topo {
+        position: relative;
+        padding: 1rem;
+        gap: 0.8rem;
+    }
+
+    .topo nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.4rem 1rem;
+    }
+
+    .topo nav a {
+        padding: 0.4rem;
+    }
+
+}
+
+
+/* Página atual no menu: sublinhada para a pessoa saber onde está */
+.topo nav a[aria-current="page"] {
+    color: #ffffff;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}

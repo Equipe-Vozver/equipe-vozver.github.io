@@ -1,0 +1,179 @@
+/* =========================================
+   BASE: cores (variáveis), modo escuro, configurações gerais, tipografia e acessibilidade.
+   Precisa ser o PRIMEIRO arquivo carregado: os outros usam as variáveis daqui.
+   ========================================= */
+
+:root {
+    color-scheme: light;
+
+    /* Cores da marca (tiradas da tela inicial do app) */
+    --marca-escuro: #000930;   /* topo da tela inicial */
+    --marca-medio: #051549;    /* meio */
+    --marca-claro: #193483;    /* base */
+    --gradiente-marca: linear-gradient(180deg, var(--marca-escuro) 0%, var(--marca-medio) 50%, var(--marca-claro) 100%);
+
+    --fundo: #f3f6fd;
+    --cartao: #ffffff;
+    --texto: #000930;
+    --texto-secundario: #4a5677;
+    --borda: #d9e1f4;
+
+    --azul: #193483;
+    --azul-claro: #e4eaff;
+    --destaque: #c8d4ff;
+
+    --botao: #051549;
+    --botao-texto: #ffffff;
+
+    --sombra: 0 8px 28px rgba(0, 9, 48, 0.08);
+    --sombra-forte: 0 16px 40px rgba(0, 9, 48, 0.16);
+
+    --raio: 18px;
+    --raio-pequeno: 12px;
+
+    --largura: 1150px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 18px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
+body {
+    margin: 0;
+    background-color: var(--fundo);
+    color: var(--texto);
+    font-family: Poppins, Arial, sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+p {
+    color: var(--texto-secundario);
+}
+
+::selection {
+    background-color: var(--destaque);
+    color: var(--texto);
+}
+
+a:focus-visible {
+    outline: 4px solid var(--azul);
+    outline-offset: 5px;
+    border-radius: 5px;
+}
+
+.topo a:focus-visible,
+.rodape a:focus-visible,
+.chamada-final a:focus-visible {
+    outline-color: #ffffff;
+}
+
+.pular {
+    position: absolute;
+    top: 0;
+    left: -9999px;
+    z-index: 1000;
+    padding: 1rem;
+    background-color: var(--cartao);
+    color: var(--texto);
+}
+
+.pular:focus {
+    left: 1rem;
+    top: 1rem;
+}
+
+.slogan,
+.etiqueta {
+    display: block;
+
+    margin-bottom: 0.8rem;
+
+    color: var(--azul);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(2.3rem, 5vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -2px;
+}
+
+mark {
+    background-color: var(--destaque);
+    color: var(--texto);
+    padding: 0 0.15em;
+    border-radius: 5px;
+}
+
+
+/* Modo escuro */
+@media (prefers-color-scheme: dark) {
+
+    :root {
+        color-scheme: dark;
+
+        --fundo: #000930;
+        --cartao: #051549;
+        --texto: #f4f7ff;
+        --texto-secundario: #c3cdea;
+        --borda: #1f3477;
+
+        --azul: #a9c1ff;
+        --azul-claro: #0c1f5c;
+        --destaque: #193483;
+
+        --botao: #ffffff;
+        --botao-texto: #000930;
+
+        --sombra: 0 8px 28px rgba(0, 0, 0, 0.3);
+        --sombra-forte: 0 16px 40px rgba(0, 0, 0, 0.4);
+    }
+
+}
+
+
+/* Celulares */
+@media (max-width: 650px) {
+
+    html {
+        font-size: 17px;
+    }
+
+    h1 {
+        font-size: 2.3rem;
+    }
+
+}
+
+
+/* Movimentação reduzida */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}

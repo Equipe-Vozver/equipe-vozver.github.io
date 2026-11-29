@@ -5,14 +5,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>VozVer | Ouça, Encontre, Escolha</title>
+    <title>vozver | Ouça, Encontre, Escolha</title>
 
     <meta name="description"
-        content="O VozVer promove autonomia e acessibilidade para pessoas com baixa visão durante as compras no supermercado.">
+        content="O vozver promove autonomia e acessibilidade para pessoas com baixa visão durante as compras no supermercado.">
 
-    <meta name="theme-color" content="#0e1d3d">
+    <meta name="theme-color" content="#000930">
 
-    <link rel="stylesheet" href="css/estilo.css">
+    <!-- CSS: a ORDEM importa. base.css primeiro (tem as variáveis de cor),
+         depois as peças comuns e por último o CSS específico desta página -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/cabecalho.css">
+    <link rel="stylesheet" href="css/secoes.css">
+    <link rel="stylesheet" href="css/rodape.css">
+    <link rel="stylesheet" href="css/inicio.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,22 +31,25 @@
 
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-    <!-- CABEÇALHO -->
+    <!-- CABEÇALHO (igual em todas as páginas: se mudar aqui, mude nas outras também!) -->
     <header class="topo">
 
-        <a class="logo" href="#inicio" aria-label="VozVer - Página inicial">
-            voz<span>ver</span>
+        <!-- alt="" porque o nome "vozver" já está escrito logo abaixo -->
+        <a class="logo logo-imagem" href="index.html" aria-label="vozver - Página inicial">
+            <img src="IMG/logo-vozver.png" alt="">
+            <span class="logo-nome">vozver</span>
         </a>
 
+        <!-- aria-current="page" avisa ao leitor de tela em qual página a pessoa está -->
         <nav aria-label="Menu principal">
-            <a href="#inicio">Início</a>
-            <a href="#como-funciona">Como funciona</a>
-            <a href="#planos">Planos</a>
-            <a href="#responsaveis">Equipe</a>
-            <a href="#suporte">Contato</a>
+            <a href="index.html" aria-current="page">Início</a>
+            <a href="index.html#como-funciona">Como funciona</a>
+            <a href="index.html#planos">Planos</a>
+            <a href="equipe.html">Equipe</a>
+            <a href="suporte.html">Contato</a>
         </nav>
 
-        <a class="botao botao-pequeno" href="https://vozver.onrender.com">
+        <a class="botao botao-pequeno botao-claro" href="https://vozver.onrender.com">
             Abrir aplicativo
         </a>
 
@@ -62,7 +72,7 @@
                 </h1>
 
                 <p class="descricao-inicio">
-                    O VozVer é um aplicativo desenvolvido para ajudar pessoas
+                    O vozver é um aplicativo desenvolvido para ajudar pessoas
                     com baixa visão a realizar compras no supermercado,
                     identificando produtos e ouvindo informações importantes.
                 </p>
@@ -70,7 +80,7 @@
                 <div class="inicio-botoes">
 
                     <a class="botao" href="#conhecer">
-                        Conheça o VozVer
+                        Conheça o vozver
                     </a>
 
                     <a class="botao botao-secundario" href="https://vozver.onrender.com">
@@ -86,7 +96,7 @@
             </div>
 
             <figure class="celular">
-                <img src="IMG/vozver_telainicial.png" alt="Tela inicial do aplicativo VozVer">
+                <img src="IMG/vozver_telainicial.png" alt="Tela inicial do aplicativo vozver">
             </figure>
 
         </section>
@@ -118,7 +128,7 @@
                     </p>
 
                     <p>
-                        O <strong>VozVer</strong> nasceu para mudar essa realidade.
+                        O <strong>vozver</strong> nasceu para mudar essa realidade.
                         É um aplicativo que auxilia pessoas com baixa visão
                         durante as compras, oferecendo informações por meio da voz.
                     </p>
@@ -143,37 +153,49 @@
                 <div class="grade-funcionalidades">
 
                     <article class="cartao-funcionalidade">
-                        <span class="icone" aria-hidden="true">🔊</span>
+                        <span class="icone" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+                        </span>
                         <h4>Orientação por voz</h4>
                         <p>Informações e opções apresentadas por áudio.</p>
                     </article>
 
                     <article class="cartao-funcionalidade">
-                        <span class="icone" aria-hidden="true">🔎</span>
+                        <span class="icone" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                        </span>
                         <h4>Letra ampliada</h4>
                         <p>Possibilidade de ajustar o tamanho dos textos.</p>
                     </article>
 
                     <article class="cartao-funcionalidade">
-                        <span class="icone" aria-hidden="true">◐</span>
+                        <span class="icone" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor"/></svg>
+                        </span>
                         <h4>Alto contraste</h4>
                         <p>Opções visuais para facilitar a leitura.</p>
                     </article>
 
                     <article class="cartao-funcionalidade">
-                        <span class="icone" aria-hidden="true">👆</span>
+                        <span class="icone" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-4 0"/><path d="M14 10V9a2 2 0 0 0-4 0v1"/><path d="M10 9.5V4a2 2 0 0 0-4 0v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+                        </span>
                         <h4>Navegação simplificada</h4>
                         <p>Botões ampliados e interação por dois toques.</p>
                     </article>
 
                     <article class="cartao-funcionalidade">
-                        <span class="icone" aria-hidden="true">🎧</span>
+                        <span class="icone" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                        </span>
                         <h4>Voz personalizada</h4>
                         <p>Ajuste da velocidade da fala.</p>
                     </article>
 
                     <article class="cartao-funcionalidade">
-                        <span class="icone" aria-hidden="true">📱</span>
+                        <span class="icone" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+                        </span>
                         <h4>Sem cadastro</h4>
                         <p>Acesso sem necessidade de criar uma conta.</p>
                     </article>
@@ -206,7 +228,7 @@
                         <span class="numero-passo">01</span>
                         <h4>Ouça</h4>
                         <p>
-                            Abra o VozVer e receba orientações por voz
+                            Abra o vozver e receba orientações por voz
                             para utilizar o aplicativo.
                         </p>
                     </article>
@@ -215,8 +237,8 @@
                         <span class="numero-passo">02</span>
                         <h4>Encontre</h4>
                         <p>
-                            Diga o nome do produto desejado e receba
-                            informações sobre sua localização no mercado.
+                            Diga o nome do produto desejado e o guia
+                            de corredores informa em qual corredor ele está.
                         </p>
                     </article>
 
@@ -244,275 +266,7 @@
 
             </section>
 
-            <!-- EQUIPE -->
-            <!-- Agora segue o mesmo padrão das outras faixas (faixa + texto-secao + etiqueta),
-                 usando classes que EXISTEM no estilo.css -->
-            <section class="faixa" id="responsaveis">
-
-                <div class="texto-secao">
-                    <span class="etiqueta">05 / QUEM FAZ ACONTECER</span>
-
-                    <h3>Nossa equipe.</h3>
-
-                    <p>
-                        Uma equipe unida, com diferentes habilidades e responsabilidades,
-                        trabalhando para tornar as compras mais acessíveis.
-                    </p>
-                </div>
-
-                <div class="grade-equipe">
-
-                    <!-- Quem tem foto: <img> com a mesma classe do avatar -->
-                    <article class="cartao-equipe">
-                        <img class="avatar-equipe" src="IMG/gabriel.jpg" alt="Foto do Gabriel">
-                        <h3>Gabriel</h3>
-                        <p>Product Owner & Dados</p>
-                    </article>
-
-                    <article class="cartao-equipe">
-                        <img class="avatar-equipe" src="IMG/laryssa.jpg" alt="Foto da Laryssa">
-                        <h3>Laryssa</h3>
-                        <p>Desenvolvedora & Marketing</p>
-                    </article>
-
-                    <article class="cartao-equipe">
-                        <img class="avatar-equipe" src="IMG/alexsandra.jpg" alt="Foto da Alexsandra">
-                        <h3>Alexsandra</h3>
-                        <p>Scrum Master & Financeiro</p>
-                    </article>
-
-                    <!-- Quem ainda não tem foto: continua com a letra.
-                         aria-hidden porque o nome já está no <h3> (o leitor de tela não lê "M" à toa) -->
-                    <article class="cartao-equipe">
-                        <div class="avatar-equipe" aria-hidden="true">M</div>
-                        <h3>Melissa</h3>
-                        <p>Documentarista & Marketing</p>
-                    </article>
-
-                    <article class="cartao-equipe">
-                        <div class="avatar-equipe" aria-hidden="true">I</div>
-                        <h3>Isabella</h3>
-                        <p>Desenvolvedora & Vendas</p>
-                    </article>
-
-                    <article class="cartao-equipe">
-                        <div class="avatar-equipe" aria-hidden="true">D</div>
-                        <h3>Daniel</h3>
-                        <p>Desenvolvedor & Dados</p>
-                    </article>
-
-                    <article class="cartao-equipe">
-                        <img class="avatar-equipe" src="IMG/samuel.jpg" alt="Foto do Samuel">
-                        <h3>Samuel</h3>
-                        <p>Desenvolvedor & Inteligência Artificial</p>
-                    </article>
-
-                </div>
-
-            </section>
-
         </section>
-
-
-        <!-- SUPORTE -->
-        <!-- Seção que estava faltando: agora o link "#suporte" do menu funciona
-             e o </section> que sobrava passou a fechar esta seção -->
-        <section id="suporte" class="secao">
-
-            <div class="secao-cabecalho">
-                <span class="etiqueta">SUPORTE</span>
-                <h2>Estamos aqui para ajudar.</h2>
-                <p>
-                    Aprenda a usar o VozVer, confira dicas e tire suas dúvidas.
-                </p>
-            </div>
-
-            <!-- PRIMEIROS PASSOS -->
-            <section class="faixa" id="primeiros-passos">
-
-                <div class="texto-secao">
-                    <span class="etiqueta">01 / PRIMEIROS PASSOS</span>
-
-                    <h3>Comece a utilizar o VozVer.</h3>
-
-                    <p>
-                        Siga algumas etapas para conhecer os recursos
-                        e aproveitar melhor o aplicativo.
-                    </p>
-                </div>
-
-                <div class="grade-funcionalidades">
-
-                    <article class="cartao-funcionalidade">
-                        <span class="numero-passo">01</span>
-                        <h4>Acesse o aplicativo</h4>
-                        <p>Leia o QR Code disponibilizado pelo supermercado ou acesse o link do VozVer.</p>
-                    </article>
-
-                    <article class="cartao-funcionalidade">
-                        <span class="numero-passo">02</span>
-                        <h4>Conheça a interface</h4>
-                        <p>Ouça as orientações apresentadas pelo aplicativo e conheça suas funcionalidades.</p>
-                    </article>
-
-                    <article class="cartao-funcionalidade">
-                        <span class="numero-passo">03</span>
-                        <h4>Configure sua experiência</h4>
-                        <p>Ajuste o tamanho das letras, o contraste e a velocidade da voz.</p>
-                    </article>
-
-                    <article class="cartao-funcionalidade">
-                        <span class="numero-passo">04</span>
-                        <h4>Explore os recursos</h4>
-                        <p>Experimente as opções Ouça, Encontre e Escolha.</p>
-                    </article>
-
-                </div>
-
-            </section>
-
-
-            <!-- DICAS -->
-            <section class="faixa" id="dicas">
-
-                <div class="texto-secao">
-                    <span class="etiqueta">02 / DICAS DE USO</span>
-
-                    <h3>Pequenas dicas para facilitar suas compras.</h3>
-
-                    <p>
-                        Aproveite melhor os recursos do VozVer
-                        com algumas recomendações.
-                    </p>
-                </div>
-
-                <div class="grade-funcionalidades">
-
-                    <article class="cartao-funcionalidade">
-                        <h4>Busca por voz</h4>
-                        <p>Fale o nome do produto desejado de maneira clara para facilitar a busca.</p>
-                    </article>
-
-                    <article class="cartao-funcionalidade">
-                        <h4>Leitura de produtos</h4>
-                        <p>Mantenha a câmera direcionada ao código de barras durante a identificação.</p>
-                    </article>
-
-                    <article class="cartao-funcionalidade">
-                        <h4>Personalização</h4>
-                        <p>Escolha o tamanho das letras e a velocidade da voz que sejam mais confortáveis.</p>
-                    </article>
-
-                    <article class="cartao-funcionalidade">
-                        <h4>Localização</h4>
-                        <p>Utilize as informações de localização fornecidas pelo aplicativo para encontrar os produtos.</p>
-                    </article>
-
-                    <article class="cartao-funcionalidade">
-                        <h4>Comparação</h4>
-                        <p>Compare preços e marcas para conhecer as opções disponíveis.</p>
-                    </article>
-
-                    <article class="cartao-funcionalidade">
-                        <h4>Acessibilidade</h4>
-                        <p>Explore os recursos de contraste, áudio e compatibilidade com o TalkBack.</p>
-                    </article>
-
-                </div>
-
-            </section>
-
-
-            <!-- PERGUNTAS FREQUENTES -->
-            <section class="faixa" id="perguntas">
-
-                <div class="texto-secao">
-                    <span class="etiqueta">03 / DÚVIDAS FREQUENTES</span>
-
-                    <h3>Tem alguma dúvida sobre o VozVer?</h3>
-
-                    <p>
-                        Confira algumas respostas sobre o funcionamento
-                        e os recursos do aplicativo.
-                    </p>
-                </div>
-
-                <div class="lista-perguntas">
-
-                    <details class="pergunta">
-                        <summary>O que é o VozVer?</summary>
-                        <p>
-                            É um aplicativo desenvolvido para auxiliar pessoas
-                            com baixa visão durante as compras no supermercado,
-                            oferecendo informações sobre produtos por meio da voz.
-                        </p>
-                    </details>
-
-                    <details class="pergunta">
-                        <summary>Preciso criar uma conta?</summary>
-                        <p>
-                            Não. O VozVer foi desenvolvido para permitir o acesso
-                            sem cadastro, senha ou e-mail.
-                        </p>
-                    </details>
-
-                    <details class="pergunta">
-                        <summary>Como encontro um produto?</summary>
-                        <p>
-                            Utilize a busca por voz, informe o nome do produto
-                            desejado e acompanhe as informações de localização
-                            fornecidas pelo aplicativo.
-                        </p>
-                    </details>
-
-                    <details class="pergunta">
-                        <summary>Como identifico os produtos?</summary>
-                        <p>
-                            Utilize a câmera do celular para realizar a leitura
-                            do código de barras e consultar as informações disponíveis.
-                        </p>
-                    </details>
-
-                    <details class="pergunta">
-                        <summary>Posso comparar preços e marcas?</summary>
-                        <p>
-                            Sim. O VozVer oferece recursos para consultar
-                            e comparar preços e marcas de produtos.
-                        </p>
-                    </details>
-
-                    <details class="pergunta">
-                        <summary>Posso aumentar o tamanho das letras?</summary>
-                        <p>
-                            Sim. O aplicativo oferece opções de personalização
-                            visual para melhorar a experiência de pessoas com baixa visão.
-                        </p>
-                    </details>
-
-                    <details class="pergunta">
-                        <summary>O aplicativo possui orientação por voz?</summary>
-                        <p>
-                            Sim. O VozVer utiliza recursos de áudio para apresentar
-                            orientações e informações durante a navegação.
-                        </p>
-                    </details>
-
-                    <details class="pergunta">
-                        <summary>Como entro em contato com a equipe?</summary>
-                        <p>
-                            Envie uma mensagem para
-                            <a href="mailto:vozvercontato@gmail.com">
-                                vozvercontato@gmail.com
-                            </a>.
-                        </p>
-                    </details>
-
-                </div>
-
-            </section>
-
-        </section>
-
 
         <!-- CHAMADA FINAL -->
         <section id="adquirir" class="chamada-final">
@@ -520,29 +274,29 @@
             <h2>Mais autonomia para suas compras.</h2>
 
             <p>
-                Conheça o VozVer e descubra uma nova maneira
+                Conheça o vozver e descubra uma nova maneira
                 de realizar suas compras.
             </p>
 
             <a class="botao botao-claro" href="https://vozver.onrender.com">
-                Abrir o VozVer
+                Abrir o vozver
             </a>
 
         </section>
 
     </main>
 
-    <!-- RODAPÉ -->
+    <!-- RODAPÉ (igual em todas as páginas) -->
     <footer class="rodape">
 
-        <a class="logo logo-rodape" href="#inicio">voz<span>ver</span></a>
+        <a class="logo logo-rodape" href="index.html">vozver</a>
 
         <p>Ouça, Encontre, Escolha.</p>
 
         <nav aria-label="Links do rodapé">
-            <a href="#inicio">Início</a>
-            <a href="#como-funciona">Como funciona</a>
-            <a href="#suporte">Contato</a>
+            <a href="index.html">Início</a>
+            <a href="equipe.html">Equipe</a>
+            <a href="suporte.html">Contato</a>
         </nav>
 
         <a href="https://vozver.onrender.com">
@@ -550,7 +304,7 @@
         </a>
 
         <p class="copyright">
-            © 2026 VozVer. Todos os direitos reservados.
+            © 2026 vozver. Todos os direitos reservados.
         </p>
 
     </footer>

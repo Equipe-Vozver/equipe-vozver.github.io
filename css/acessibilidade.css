@@ -1,0 +1,120 @@
+/* =========================================
+   ACESSIBILIDADE: barra flutuante, tema manual e tamanho de letra
+   Carregar DEPOIS do base.css
+   ========================================= */
+
+/* Tema escolhido na barra (ganha do tema automático do aparelho) */
+html[data-tema="claro"] {
+    color-scheme: light;
+    --fundo: #f3f6fd;
+    --cartao: #ffffff;
+    --texto: #000930;
+    --texto-secundario: #4a5677;
+    --borda: #d9e1f4;
+    --azul: #193483;
+    --azul-claro: #e4eaff;
+    --destaque: #c8d4ff;
+    --botao: #051549;
+    --botao-texto: #ffffff;
+    --sombra: 0 8px 28px rgba(0, 9, 48, 0.08);
+    --sombra-forte: 0 16px 40px rgba(0, 9, 48, 0.16);
+}
+
+html[data-tema="escuro"] {
+    color-scheme: dark;
+    --fundo: #000930;
+    --cartao: #051549;
+    --texto: #f4f7ff;
+    --texto-secundario: #c3cdea;
+    --borda: #1f3477;
+    --azul: #a9c1ff;
+    --azul-claro: #0c1f5c;
+    --destaque: #193483;
+    --botao: #ffffff;
+    --botao-texto: #000930;
+    --sombra: 0 8px 28px rgba(0, 0, 0, 0.3);
+    --sombra-forte: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+
+/* Tamanho das letras (o site todo usa rem, então tudo acompanha) */
+html[data-fonte="1"] { font-size: 20px; }
+html[data-fonte="2"] { font-size: 22px; }
+html[data-fonte="3"] { font-size: 24px; }
+
+@media (max-width: 650px) {
+    html[data-fonte="1"] { font-size: 19px; }
+    html[data-fonte="2"] { font-size: 21px; }
+    html[data-fonte="3"] { font-size: 23px; }
+}
+
+
+/* Barra flutuante */
+.barra-acessibilidade {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 200;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+
+    padding: 0.5rem;
+
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra-forte);
+}
+
+.barra-acessibilidade button {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.4rem 0.9rem;
+
+    background-color: transparent;
+    color: var(--texto);
+    border: 2px solid var(--borda);
+    border-radius: var(--raio-pequeno);
+
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.barra-acessibilidade button:hover:not(:disabled) {
+    background-color: var(--azul-claro);
+}
+
+.barra-acessibilidade button[aria-pressed="true"] {
+    background-color: var(--botao);
+    color: var(--botao-texto);
+    border-color: var(--botao);
+}
+
+.barra-acessibilidade button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.barra-acessibilidade button:focus-visible {
+    outline: 4px solid var(--azul);
+    outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+    .barra-acessibilidade {
+        left: 0.75rem;
+        right: 0.75rem;
+        bottom: 0.75rem;
+    }
+}
+
+@media print {
+    .barra-acessibilidade { display: none; }
+}

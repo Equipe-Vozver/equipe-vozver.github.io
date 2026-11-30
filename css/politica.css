@@ -1,0 +1,239 @@
+/* =========================================
+   POLÍTICA DE PRIVACIDADE
+   Container: #politica .texto-longo
+   ========================================= */
+
+/* Container de leitura, centralizado e com respiro nas laterais */
+#politica {
+    padding: 3rem 1.5rem 4rem;
+}
+
+#politica .texto-longo {
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+/* Título e versão */
+#politica .texto-longo h1 {
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    letter-spacing: -1px; /* corrige as letras coladas */
+    text-align: center;
+}
+
+#politica .texto-longo p.versao {
+    display: block;
+    width: fit-content;
+    margin: 1rem auto 2.5rem;
+    padding: 0.3rem 1rem;
+
+    background-color: var(--azul-claro);
+    border: 1px solid var(--borda);
+    border-radius: 999px;
+
+    color: var(--azul);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+
+/* 1) TÍTULOS viram faixas azuis com retângulo decorativo */
+#politica .texto-longo h2 {
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+
+    margin: 2.8rem 0 1.2rem;
+    padding: 1rem 1.3rem;
+
+    background: linear-gradient(90deg, var(--marca-escuro), var(--marca-claro));
+    border-radius: var(--raio-pequeno);
+    box-shadow: var(--sombra);
+
+    color: #ffffff;
+    font-size: 1.15rem;
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+}
+
+#politica .texto-longo h2::before {
+    content: "";
+    flex-shrink: 0;
+    width: 8px;
+    height: 1.8rem;
+    background-color: #c8d4ff;
+    border-radius: 4px;
+}
+
+#politica .texto-longo h2::after {
+    content: "";
+    position: absolute;
+    right: -18px;
+    top: -26px;
+    width: 110px;
+    height: 80px;
+    background-color: rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    transform: rotate(24deg);
+    pointer-events: none;
+}
+
+
+/* 2) LISTAS viram cartões */
+#politica .texto-longo ul {
+    margin: 0 0 1.2rem;
+    padding: 0;
+    list-style: none;
+
+    display: grid;
+    gap: 0.8rem;
+}
+
+#politica .texto-longo li {
+    position: relative;
+
+    padding: 1rem 1.2rem 1rem 2.8rem;
+
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-left: 5px solid var(--azul);
+    border-radius: var(--raio-pequeno);
+    box-shadow: var(--sombra);
+
+    color: var(--texto);
+    font-size: 1rem;
+    line-height: 1.7;
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#politica .texto-longo li:hover {
+    transform: translateX(4px);
+    box-shadow: var(--sombra-forte);
+}
+
+/* losango no lugar da bolinha */
+#politica .texto-longo li::before {
+    content: "";
+    position: absolute;
+    left: 1.2rem;
+    top: 1.45rem;
+    width: 0.65rem;
+    height: 0.65rem;
+    background-color: var(--azul);
+    border-radius: 3px;
+    transform: rotate(45deg);
+}
+
+
+/* 3) RÓTULOS EM NEGRITO viram etiquetas */
+#politica .texto-longo strong {
+    padding: 0.1em 0.55em;
+
+    background-color: var(--azul-claro);
+    border-radius: 7px;
+
+    color: var(--azul);
+    font-weight: 700;
+    letter-spacing: normal;
+
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+
+/* 4) PARÁGRAFOS viram blocos */
+#politica .texto-longo p {
+    margin: 0 0 1rem;
+    padding: 1rem 1.3rem;
+
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-pequeno);
+
+    color: var(--texto);
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+/* frase logo depois de uma lista = aviso tracejado
+   ("Não pedimos nome, CPF…" e "Não usamos os dados para propaganda…") */
+#politica .texto-longo ul + p {
+    background-color: var(--azul-claro);
+    border: 2px dashed var(--azul);
+    font-weight: 600;
+}
+
+
+/* 5) "EM RESUMO": 3 blocos lado a lado, numerados */
+#politica .texto-longo ul:first-of-type {
+    counter-reset: resumo;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+#politica .texto-longo ul:first-of-type li {
+    counter-increment: resumo;
+
+    padding: 3.6rem 1.2rem 1.3rem;
+
+    background: var(--azul-claro);
+    border: 1px solid var(--borda);
+    border-top: 6px solid var(--azul);
+    font-weight: 500;
+}
+
+#politica .texto-longo ul:first-of-type li:hover {
+    transform: translateY(-4px);
+}
+
+#politica .texto-longo ul:first-of-type li::before {
+    content: "0" counter(resumo);
+
+    left: 1.2rem;
+    top: 0.8rem;
+    width: auto;
+    height: auto;
+
+    background: none;
+    transform: none;
+
+    color: var(--azul);
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+
+/* Tablets e celulares */
+@media (max-width: 900px) {
+
+    #politica .texto-longo ul:first-of-type {
+        grid-template-columns: 1fr;
+    }
+
+    #politica .texto-longo ul:first-of-type li {
+        padding-top: 3.2rem;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    #politica {
+        padding: 2rem 1.2rem 3rem;
+    }
+
+    #politica .texto-longo h2 {
+        margin-top: 2.2rem;
+        padding: 0.9rem 1rem;
+        font-size: 1.05rem;
+    }
+
+    #politica .texto-longo li {
+        padding-left: 2.5rem;
+    }
+
+}

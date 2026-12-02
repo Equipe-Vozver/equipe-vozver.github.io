@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Team | vozver</title>
+
+    <meta name="description"
+        content="Meet the team behind vozver, an accessibility app for people with low vision.">
+
+    <meta name="theme-color" content="#000930">
+
+    <!-- CSS: a ORDEM importa. base.css primeiro (tem as variáveis de cor),
+         depois as peças comuns e por último o CSS específico desta página -->
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/componentes.css">
+    <link rel="stylesheet" href="../css/cabecalho.css">
+    <link rel="stylesheet" href="../css/secoes.css">
+    <link rel="stylesheet" href="../css/rodape.css">
+    <link rel="stylesheet" href="../css/politica.css">
+    <link rel="stylesheet" href="../css/equipe.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+     <!--Função de Acessibilidade (colar em todas as páginas)-->
+    <link rel="stylesheet" href="../css/acessibilidade.css">
+    <script src="../js/acessibilidade.js"></script>
+</head>
+
+<body>
+
+    <a class="pular" href="#conteudo">Skip to content</a>
+
+    <!-- CABEÇALHO (igual em todas as páginas: se mudar aqui, mude nas outras também!) -->
+    <header class="topo">
+
+        <!-- alt="" porque o nome "vozver" já está escrito logo abaixo -->
+        <a class="logo logo-imagem" href="index.html" aria-label="vozver - Home page">
+            <img src="../IMG/logo-vozver.png" alt="">
+            <span class="logo-nome">vozver</span>
+        </a>
+
+        <!-- aria-current="page" avisa ao leitor de tela em qual página a pessoa está -->
+        <nav aria-label="Main menu">
+            <a href="index.html">Home</a>
+            <a href="como-funciona.html">How it works</a>
+            <a href="planos.html">Plans</a>
+            <a href="equipe.html" aria-current="page">Team</a>
+            <a href="contato.html">Contact</a>
+        </nav>
+
+        <a class="botao botao-pequeno botao-claro" href="https://vozver.onrender.com">
+            Open the app
+        </a>
+
+        <!-- Troca de idioma: leva para a mesma página no outro idioma -->
+        <a class="idioma" href="../equipe.html" lang="pt-BR" hreflang="pt-BR">Português</a>
+
+    </header>
+
+    <main id="conteudo">
+
+        <!-- EQUIPE -->
+        <section class="secao">
+
+            <div class="secao-cabecalho">
+                <span class="etiqueta">WHO MAKES IT HAPPEN</span>
+                <!-- Cada página tem um único h1: é o título principal dela -->
+                <h1>Our team.</h1>
+                <p>
+                    A close-knit team with different skills and roles, working to make shopping more accessible.
+                </p>
+            </div>
+
+            <div class="faixa">
+                <div class="grade-equipe">
+
+                    <!-- Foto de cada integrante: <img> com a classe do avatar -->
+                    <article class="cartao-equipe">
+                        <img class="avatar-equipe" src="../IMG/gabriel.jpg" alt="Photo of Gabriel">
+                        <h3>Gabriel</h3>
+                        <p>Product Owner & Data</p>
+                    </article>
+
+                    <article class="cartao-equipe">
+                        <img class="avatar-equipe" src="../IMG/laryssa.jpg" alt="Photo of Laryssa">
+                        <h3>Laryssa</h3>
+                        <p>Developer & Marketing</p>
+                    </article>
+
+                    <article class="cartao-equipe">
+                        <img class="avatar-equipe" src="../IMG/alexsandra.jpg" alt="Photo of Alexsandra">
+                        <h3>Alexsandra</h3>
+                        <p>Scrum Master & Finance</p>
+                    </article>
+
+                    <article class="cartao-equipe">
+                        <img class="avatar-equipe" src="../IMG/melissa.jpg" alt="Photo of Melissa">
+                        <h3>Melissa</h3>
+                        <p>Documentation & Marketing</p>
+                    </article>
+
+                    <article class="cartao-equipe">
+                        <img class="avatar-equipe" src="../IMG/isabella.jpg" alt="Photo of Isabella">
+                        <h3>Isabella</h3>
+                        <p>Developer & Sales</p>
+                    </article>
+
+                    <article class="cartao-equipe">
+                        <img class="avatar-equipe" src="../IMG/daniel.jpg" alt="Photo of Daniel">
+                        <h3>Daniel</h3>
+                        <p>Developer & Data</p>
+                    </article>
+
+                    <article class="cartao-equipe">
+                        <img class="avatar-equipe" src="../IMG/samuel.jpg" alt="Photo of Samuel">
+                        <h3>Samuel</h3>
+                        <p>Developer & Artificial Intelligence</p>
+                    </article>
+
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ (igual em todas as páginas) -->
+    <footer class="rodape">
+
+        <a class="logo logo-rodape" href="index.html">vozver</a>
+
+        <p>Listen, Find, Choose.</p>
+
+        <nav aria-label="Footer links">
+            <a href="index.html">Home</a>
+            <a href="como-funciona.html">How it works</a>
+            <a href="planos.html">Plans</a>
+            <a href="equipe.html">Team</a>
+            <a href="contato.html">Contact</a>
+        </nav>
+
+        <a href="politica.html">
+            App Privacy Policy
+        </a>
+
+        <p class="copyright">
+            © 2026 vozver. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

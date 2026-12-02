@@ -7,6 +7,28 @@
     var CHAVE = 'vozver-acessibilidade';
     var FONTE_MAX = 3;
 
+    /* Textos da barra: em inglês nas páginas com lang="en", senão em português */
+    var ingles = (raiz.lang || '').indexOf('en') === 0;
+    var TEXTOS = ingles ? {
+        regiao: 'Accessibility settings',
+        menos: 'Decrease text size',
+        mais: 'Increase text size',
+        ler: 'Read the page',
+        parar: 'Stop reading',
+        claro: 'Light mode',
+        escuro: 'Dark mode',
+        voz: 'en-US'
+    } : {
+        regiao: 'Ajustes de acessibilidade',
+        menos: 'Diminuir letras',
+        mais: 'Aumentar letras',
+        ler: 'Ler a tela',
+        parar: 'Parar leitura',
+        claro: 'Modo claro',
+        escuro: 'Modo escuro',
+        voz: 'pt-BR'
+    };
+
     function lerPrefs() {
         try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; }
         catch (e) { return {}; }
@@ -40,12 +62,12 @@
         var barra = document.createElement('div');
         barra.className = 'barra-acessibilidade';
         barra.setAttribute('role', 'region');
-        barra.setAttribute('aria-label', 'Ajustes de acessibilidade');
+        barra.setAttribute('aria-label', TEXTOS.regiao);
         barra.innerHTML =
             '<button type="button" id="acess-tema"></button>' +
-            '<button type="button" id="acess-menos" aria-label="Diminuir letras">A−</button>' +
-            '<button type="button" id="acess-mais" aria-label="Aumentar letras">A+</button>' +
-            '<button type="button" id="acess-ler" aria-pressed="false">Ler a tela</button>';
+            '<button type="button" id="acess-menos" aria-label="' + TEXTOS.menos + '">A−</button>' +
+            '<button type="button" id="acess-mais" aria-label="' + TEXTOS.mais + '">A+</button>' +
+            '<button type="button" id="acess-ler" aria-pressed="false">' + TEXTOS.ler + '</button>';
         document.body.appendChild(barra);
 
         var btnTema = document.getElementById('acess-tema');
@@ -55,7 +77,7 @@
 
         /* ---------- Tema ---------- */
         function atualizarTema() {
-            btnTema.textContent = temaAtual() === 'escuro' ? 'Modo claro' : 'Modo escuro';
+            btnTema.textContent = temaAtual() === 'escuro' ? TEXTOS.claro : TEXTOS.escuro;
         }
 
         btnTema.addEventListener('click', function () {
@@ -106,7 +128,7 @@
             window.speechSynthesis.cancel();
             lendo = false;
             btnLer.setAttribute('aria-pressed', 'false');
-            btnLer.textContent = 'Ler a tela';
+            btnLer.textContent = TEXTOS.ler;
         }
 
         function comecar() {
@@ -119,11 +141,11 @@
 
             lendo = true;
             btnLer.setAttribute('aria-pressed', 'true');
-            btnLer.textContent = 'Parar leitura';
+            btnLer.textContent = TEXTOS.parar;
 
             frases.forEach(function (frase, i) {
                 var fala = new SpeechSynthesisUtterance(frase);
-                fala.lang = 'pt-BR';
+                fala.lang = TEXTOS.voz;
                 if (i === frases.length - 1) fala.onend = parar;
                 window.speechSynthesis.speak(fala);
             });

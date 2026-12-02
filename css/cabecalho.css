@@ -120,3 +120,19 @@
     text-decoration-thickness: 2px;
     text-underline-offset: 6px;
 }
+
+
+/* Botão de idioma (Português / English) */
+.idioma {
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.4rem 0.8rem;
+    border: 2px solid #ffffff;
+    border-radius: 999px;
+    text-decoration: none;
+}
+
+.idioma:hover {
+    text-decoration: underline;
+}

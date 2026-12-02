@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Plans | vozver</title>
+
+    <meta name="description"
+        content="vozver plans for supermarkets: the app is free for shoppers, and the supermarket is the one that subscribes.">
+
+    <meta name="theme-color" content="#000930">
+
+    <!-- CSS: a ORDEM importa. base.css primeiro (tem as variáveis de cor),
+         depois as peças comuns e por último o CSS específico desta página -->
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/componentes.css">
+    <link rel="stylesheet" href="../css/cabecalho.css">
+    <link rel="stylesheet" href="../css/secoes.css">
+    <link rel="stylesheet" href="../css/rodape.css">
+    <link rel="stylesheet" href="../css/politica.css">
+    <link rel="stylesheet" href="../css/planos.css">
+    
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!--Função de Acessibilidade (colar em todas as páginas)-->
+    <link rel="stylesheet" href="../css/acessibilidade.css">
+    <script src="../js/acessibilidade.js"></script>
+</head>
+
+<body>
+
+    <a class="pular" href="#conteudo">Skip to content</a>
+
+    <!-- CABEÇALHO (igual em todas as páginas: se mudar aqui, mude nas outras também!) -->
+    <header class="topo">
+
+        <!-- alt="" porque o nome "vozver" já está escrito logo abaixo -->
+        <a class="logo logo-imagem" href="index.html" aria-label="vozver - Home page">
+            <img src="../IMG/logo-vozver.png" alt="">
+            <span class="logo-nome">vozver</span>
+        </a>
+
+        <!-- aria-current="page" avisa ao leitor de tela em qual página a pessoa está -->
+        <nav aria-label="Main menu">
+            <a href="index.html">Home</a>
+            <a href="como-funciona.html">How it works</a>
+            <a href="planos.html" aria-current="page">Plans</a>
+            <a href="equipe.html">Team</a>
+            <a href="contato.html">Contact</a>
+        </nav>
+
+        <a class="botao botao-pequeno botao-claro" href="https://vozver.onrender.com">
+            Open the app
+        </a>
+
+        <!-- Troca de idioma: leva para a mesma página no outro idioma -->
+        <a class="idioma" href="../planos.html" lang="pt-BR" hreflang="pt-BR">Português</a>
+
+    </header>
+
+    <main id="conteudo">
+
+        <!-- PLANOS -->
+        <section class="secao">
+
+            <div class="secao-cabecalho">
+                <span class="etiqueta">PLANS</span>
+                <!-- Cada página tem um único h1: é o título principal dela -->
+                <h1>Free for shoppers. An investment for sellers.</h1>
+                <p>
+                    vozver uses a <strong>B2B2C</strong> model: the supermarket subscribes to the service, and shoppers use the app for free.
+                </p>
+            </div>
+
+            <!-- PLANOS -->
+            <section class="faixa" id="planos">
+
+                <!-- Destaque: o cliente nunca paga -->
+                <div class="aviso-gratuito">
+                    <span class="icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                    </span>
+                    <p>
+                        <strong>For shoppers, it is 100% free.</strong>
+                        No sign-up, no ads and no monthly fee.
+                    </p>
+                </div>
+
+                <!-- Planos para supermercados -->
+                <div class="grade-planos">
+
+                    <article class="cartao-plano">
+                        <h4>Integrated</h4>
+                        <p class="plano-publico">For stores with electronic shelf labels</p>
+
+                        <p class="plano-preco">
+                            R$ 390 <span>/month</span>
+                        </p>
+                        <p class="plano-detalhe">Less than R$ 13 a day.</p>
+
+                        <p class="plano-descricao">
+                            vozver connects to the store's electronic shelf labels, using the infrastructure the supermarket already has.
+                        </p>
+
+                        <a class="botao botao-secundario" href="mailto:vozvercontato@gmail.com?subject=Integrated%20Plan">
+                            I want Integrated
+                        </a>
+                    </article>
+
+                    <article class="cartao-plano">
+                        <h4>Adapted</h4>
+                        <p class="plano-publico">For stores without electronic shelf labels</p>
+
+                        <p class="plano-preco">
+                            R$ 890 <span>/month</span>
+                        </p>
+                        <p class="plano-detalhe">A complete solution for your store.</p>
+
+                        <p class="plano-descricao">
+                            We adapt vozver to your store, with no need to replace your current labels.
+                        </p>
+
+                        <a class="botao botao-secundario" href="mailto:vozvercontato@gmail.com?subject=Adapted%20Plan">
+                            I want Adapted
+                        </a>
+                    </article>
+
+                    <article class="cartao-plano">
+                        <h4>Enterprise</h4>
+                        <p class="plano-publico">For large supermarket chains</p>
+
+                        <p class="plano-preco plano-preco-texto">On request</p>
+                        <p class="plano-detalhe">Custom proposal.</p>
+
+                        <p class="plano-descricao">
+                            Tailored terms for chains with many stores, based on the size of the operation.
+                        </p>
+
+                        <a class="botao botao-secundario" href="mailto:vozvercontato@gmail.com?subject=Enterprise%20Plan">
+                            Talk to us
+                        </a>
+                    </article>
+
+                </div>
+
+                <!-- Por que o mercado deve contratar -->
+                <h4 class="titulo-beneficios">What the supermarket gains</h4>
+
+                <ul class="lista-beneficios">
+                    <li>
+                        <strong>Loyal customers</strong>
+                        <span>People with low vision can shop independently and come back to the store.</span>
+                    </li>
+                    <li>
+                        <strong>ESG goals</strong>
+                        <span>A concrete social inclusion action for the company's indicators.</span>
+                    </li>
+                    <li>
+                        <strong>Brazilian Inclusion Law</strong>
+                        <span>Support for compliance with Law No. 13,146/2015, which guarantees accessibility for people with disabilities.</span>
+                    </li>
+                </ul>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ (igual em todas as páginas) -->
+    <footer class="rodape">
+
+        <a class="logo logo-rodape" href="index.html">vozver</a>
+
+        <p>Listen, Find, Choose.</p>
+
+        <nav aria-label="Footer links">
+            <a href="index.html">Home</a>
+            <a href="como-funciona.html">How it works</a>
+            <a href="planos.html">Plans</a>
+            <a href="equipe.html">Team</a>
+            <a href="contato.html">Contact</a>
+        </nav>
+
+        <a href="politica.html">
+            App Privacy Policy
+        </a>
+
+        <p class="copyright">
+            © 2026 vozver. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
